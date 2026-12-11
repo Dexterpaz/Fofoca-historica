@@ -382,23 +382,20 @@
                     <label for="cf-name">Nome</label>
                     <input type="text" id="cf-name" name="nome" autocomplete="name" required />
                   </div>
-                  <div class="field">
-                    <label for="cf-email">E-mail</label>
-                    <input type="email" id="cf-email" name="email" autocomplete="email" required />
-                  </div>
+                  
                   <div class="field">
                     <label for="cf-msg">Mensagem</label>
                     <textarea id="cf-msg" name="mensagem" required></textarea>
                   </div>
                   <button class="btn green" type="submit">Enviar</button>
-                  <p class="form-note">Ao enviar, seu aplicativo de e-mail abre com a mensagem pronta, endereçada a dexterpaz@hotmail.com.</p>
+                  <p class="form-note">Ao enviar, o WhatsApp abre com a sua mensagem pronta.</p>
                 </form>
               </div>
               <div class="direct-card">
                 <h3>Contato direto</h3>
-                <p>Prefere falar direto? Chame no WhatsApp ou envie um e-mail:</p>
+                <p>Prefere falar direto? Chame no WhatsApp:</p>
                 <a class="btn green" href="https://wa.me/5513996131975?text=Ol%C3%A1!%20Vim%20pelo%20site%20Guia%20Receptivo%20em%20Santos." target="_blank" rel="noopener">WhatsApp (13) 99613-1975</a>
-                <a class="btn ghost" href="mailto:dexterpaz@hotmail.com">dexterpaz@hotmail.com</a>
+                
               </div>
             </div>
           </section>
@@ -456,7 +453,6 @@
       <footer>
         <div class="fname">Guia Receptivo em Santos</div>
         <div>
-          <a href="mailto:dexterpaz@hotmail.com">dexterpaz@hotmail.com</a> ·
           <a href="https://wa.me/5513996131975" target="_blank" rel="noopener">WhatsApp (13) 99613-1975</a> ·
           <a href="https://www.instagram.com/dexter.paz" target="_blank" rel="noopener">@dexter.paz</a>
         </div>
@@ -491,14 +487,11 @@
         document.getElementById('contactForm').addEventListener('submit', function (ev) {
           ev.preventDefault();
           var name = document.getElementById('cf-name');
-          var email = document.getElementById('cf-email');
           var msg = document.getElementById('cf-msg');
           if (!name.value.trim()) { name.focus(); return; }
-          if (!email.value.trim() || email.value.indexOf('@') < 0) { email.focus(); return; }
           if (!msg.value.trim()) { msg.focus(); return; }
-          var subject = 'Contato pelo site — Guia Receptivo em Santos';
-          var body = 'Nome: ' + name.value.trim() + '\nE-mail: ' + email.value.trim() + '\n\n' + msg.value.trim();
-          window.location.href = 'mailto:dexterpaz@hotmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+          var text = 'Nome: ' + name.value.trim() + '\n\n' + msg.value.trim();
+          window.open('https://wa.me/5513996131975?text=' + encodeURIComponent(text), '_blank');
         });
       })();
 
